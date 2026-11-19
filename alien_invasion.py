@@ -8,13 +8,14 @@ from game_stats import GameStats
 from alien_fleet import AlienFleet
 from time import sleep
 from button import Button
+from hud import HUD
 
 class AlienInvasion:
     def __init__(self):
         pygame.init()
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
-        self.game_stats = GameStats(self)
+        
 
         self.screen = pygame.display.set_mode((self.settings.screen_w,self.settings.screen_h))
 
@@ -22,6 +23,8 @@ class AlienInvasion:
         self.bg = pygame.image.load(self.settings.bg_file)
         self.bg  = pygame.transform.scale(self.bg, (self.settings.screen_w, self.settings.screen_h))
 
+        self.game_stats = GameStats(self)
+        self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -66,6 +69,8 @@ class AlienInvasion:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
             self.game_stats.update(collisions)
+            self.HUD._update_score()
+            
              
 
         if self.alien_fleet.check_destroyed_status():
@@ -106,6 +111,7 @@ class AlienInvasion:
         self.ship.draw()
         self.alien_fleet.draw()
         self.ship.arsenal.draw()
+        self.HUD.draw()
 
         if not self.game_active:
             self.play_button.draw()

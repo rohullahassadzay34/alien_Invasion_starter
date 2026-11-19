@@ -18,15 +18,15 @@ class GameStats():
         if self.path.exists() and self.path.stat().st_size > 0:
             contents = self.path.read_text()
             scores = json.loads(contents)
-            self.hi_scores = scores.get('hi_score', 0)
+            self.hi_score = scores.get('hi_score', 0)
         else: 
-            self.hi_scores = 0
+            self.hi_score = 0
             self.save_scores()
 
 
     def save_scores(self):
         scores = {
-            'hi_score' : self.hi_scores
+            'hi_score' : self.hi_score
         }
         contents = json.dumps(scores, indent=4)
         try:
@@ -52,6 +52,7 @@ class GameStats():
     def _update_hi_score(self):
         if self.score > self.hi_score:
             self.hi_score = self.score
+            self.save_scores()
         
 
     def _update_score(self, collisions):
