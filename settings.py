@@ -49,6 +49,9 @@ class Settings:
         self.bullet_w = 25
         self.bullet_h = 80
         self.bullet_amount = 5
+
+        self.bullet_velocity = [-3, 0, 3]
+        self.offset_x = [-15, 15]
         
         self.fleet_speed = 10
         self.fleet_drop_speed = 10
