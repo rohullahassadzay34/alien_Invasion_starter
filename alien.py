@@ -3,11 +3,13 @@ from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from alien_fleet import Alien_fleet
+    from alien_fleet import AlienFleet
 
 
 class Alien(Sprite):
+    """Represent an individual alien in the alien fleet."""
     def __init__(self, fleet: 'AlienFleet', x: float, y: float):
+        """Initialize the alien's image, starting position, and fleet reference."""
         super().__init__()
         self.fleet = fleet
         self.screen = fleet.game.screen
@@ -25,6 +27,7 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
 
     def update(self):
+        """Update the alien's position based on the fleet's speed and direction."""
         # Updating the postion of the ship
         temp_speed = self.settings.fleet_speed
         
@@ -38,7 +41,9 @@ class Alien(Sprite):
         self.rect.y = self.y 
 
     def check_edges(self):
+        """Return True if the alien reaches either horizontal screen boundary."""
         return(self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
 
     def draw_alien(self):
+        """Draw the alien at its current position on the screen."""
         self.screen.blit(self.image, self.rect)

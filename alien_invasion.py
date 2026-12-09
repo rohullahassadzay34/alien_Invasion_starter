@@ -1,3 +1,9 @@
+"""
+Program Name: Alien Invasion
+Author: Rohullah Assadzay
+Purpose: Manage the main game loop, game objects,
+         player input, and overall gameplay.
+"""
 import sys
 import pygame
 from settings import Settings   
@@ -11,7 +17,9 @@ from button import Button
 from hud import HUD
 
 class AlienInvasion:
+    """Manage game resources, objects, and overall gameplay."""
     def __init__(self):
+        """Initialize Pygame and create the game's resources."""
         pygame.init()
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
@@ -46,7 +54,8 @@ class AlienInvasion:
 
 
     def run_game(self):
-        #Game Loop        
+        """Run the main game loop and coordinate game updates."""
+                
         while self.running:
             self._check_events()
             if self.game_active:
@@ -58,6 +67,7 @@ class AlienInvasion:
 
 
     def _check_collisions(self):
+        """Handle collisions, update scores, and advance levels."""
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
 
@@ -82,6 +92,7 @@ class AlienInvasion:
 
 
     def _check_game_status(self):
+        """Handle ship loss and determine whether gameplay should end."""
         if self.game_stats.ships_left > 0:
             self.game_stats.ships_left -= 1
             self._reset_level()
@@ -95,11 +106,13 @@ class AlienInvasion:
 
 
     def _reset_level(self):
+        """Remove existing bullets and recreate the alien fleet."""
         self.ship.arsenal.arsenal.empty()
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
 
     def restart_game(self):
+        """Reset game settings and statistics and start a new game."""
         self.settings.initialize_dynamic_settings()
         self.game_stats.reset_stats()
         self._reset_level()
@@ -108,6 +121,7 @@ class AlienInvasion:
         pygame.mouse.set_visible(False)
 
     def _update_screen(self):
+        """Draw game objects and interface elements and refresh the display."""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
         self.alien_fleet.draw()
@@ -120,6 +134,7 @@ class AlienInvasion:
         pygame.display.flip()
 
     def _check_events(self):
+        """Process keyboard, mouse, and window events."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False                   
@@ -134,17 +149,20 @@ class AlienInvasion:
                 self._check_button_clicked ()
 
     def _check_button_clicked(self):
+        """Check whether the Play button was clicked and restart the game."""
         mouse_pos = pygame.mouse.get_pos()
         if self.play_button.check_cliked(mouse_pos):
             self.restart_game()
 
     def _check_keyup_events(self, event):
+        """Respond to key presses for movement, shooting, and quitting."""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False
 
     def _check_keydown_events(self, event):
+            """Stop the corresponding ship movement when a key is released."""
             if event.key == pygame.K_RIGHT:
                 self.ship.moving_right = True
             elif event.key == pygame.K_LEFT:

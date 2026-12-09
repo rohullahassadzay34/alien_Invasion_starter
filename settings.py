@@ -1,7 +1,9 @@
 from pathlib import Path
 class Settings:
+    """Store configuration settings for Alien Invasion."""
 
     def __init__(self):
+        """Initialize static game settings and asset paths."""
         self.name: str = "Alien Invasion"
         self.screen_w = 800
         self.screen_h = 600
@@ -39,6 +41,7 @@ class Settings:
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
 
     def initialize_dynamic_settings(self):
+        """Initialize gameplay settings that can change during the game."""
         self.ship_speed = 8
         self.starting_ship_count = 3
 
@@ -52,6 +55,7 @@ class Settings:
         self.alien_points = 50
 
     def increase_difficulty(self):
+        """Increase ship, bullet, and alien fleet speeds."""
         self.ship_speed *= self.difficulty_scale
         self.bullet_speed *= self.difficulty_scale
         self.fleet_speed *= self.difficulty_scale

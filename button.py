@@ -7,7 +7,9 @@ if TYPE_CHECKING:
 
 
 class Button:
+    """Represent an interactive button in the game's user interface."""
     def __init__(self, game: 'AlienInvasion', msg):
+        """Initialize the button's dimensions, position, font, and message."""        
         self.game = game
         self.screen = game.screen
         self.bounderies = game.screen.get_rect()
@@ -20,13 +22,21 @@ class Button:
         self._prep_msg(msg)
 
     def _prep_msg (self, msg):
+        """Render the button's message and center it within the button."""
         self.msg_image = self.font.render(msg, True, self.settings.text_color, None)
         self.msg_image_rect = self.msg_image.get_rect()
         self.msg_image_rect.center = self.rect.center
 
     def draw(self):
+        """Draw the button's background and message on the screen."""
         self.screen.fill(self.settings.button_color, self.rect)
         self.screen.blit(self.msg_image, self.msg_image_rect)
 
     def check_cliked(self, mouse_pos):
+        """Check whether the mouse position is inside the button.
+        Args:
+        mouse_pos: A tuple containing the mouse's x and y coordinates.
+        Returns:
+        True if the mouse position is inside the button, otherwise False.
+        """
         return self.rect.collidepoint(mouse_pos)

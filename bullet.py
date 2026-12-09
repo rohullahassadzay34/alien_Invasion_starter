@@ -7,7 +7,9 @@ if TYPE_CHECKING:
 
 
 class Bullet(Sprite):
+    """Represent an individual projectile fired by the ship."""
     def __init__(self, game: 'AlienInvasion'):
+        """Initialize the bullet's appearance and starting position."""
         super().__init__()
         self.screen = game.screen
         self.settings = game.settings
@@ -20,8 +22,10 @@ class Bullet(Sprite):
         self.y = float(self.rect.y)
 
     def update(self):
+        """Move the bullet upward and update its rectangle."""
         self.y -= self.settings.bullet_speed
         self.rect.y = self.y
 
     def draw(self):
+        """Draw the bullet at its current position."""
         self.screen.blit(self.image, self.rect)
