@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 class Bullet(Sprite):
     """Represent an individual projectile fired by the ship."""
-    def __init__(self, game: 'AlienInvasion'):
+    def __init__(self, game: 'AlienInvasion', velocity_x = 0, offset_x = 0):
         """Initialize the bullet's appearance and starting position."""
         super().__init__()
         self.screen = game.screen
@@ -16,15 +16,23 @@ class Bullet(Sprite):
 
         self.image = pygame.image.load(self.settings.bullet_file)
         self.image = pygame.transform.scale(self.image, (self.settings.bullet_w, self.settings.bullet_h))
+        self.velocity_x = velocity_x
         
         self.rect = self.image.get_rect()
         self.rect.midtop = game.ship.rect.midtop
+        self.rect.x += offset_x
         self.y = float(self.rect.y)
+        self.x = float(self.rect.x)
+        
+        
 
     def update(self):
-        """Move the bullet upward and update its rectangle."""
+        """Update the bullet's horizontal and vertical positions."""
         self.y -= self.settings.bullet_speed
-        self.rect.y = self.y
+        self.x += self.velocity_x
+        self.rect.y = self.y        
+        self.rect.x = self.x
+
 
     def draw(self):
         """Draw the bullet at its current position."""

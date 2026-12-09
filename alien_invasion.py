@@ -174,7 +174,13 @@ class AlienInvasion:
             elif event.key == pygame.K_UP:
                 self.ship.moving_up = True
             elif event.key == pygame.K_DOWN:
-                self.ship.moving_down = True                
+                self.ship.moving_down = True
+            elif event.key == pygame.K_1:
+                self.ship.arsenal.current_firing_mode = 1
+            elif event.key == pygame.K_2:
+                self.ship.arsenal.current_firing_mode = 2
+            elif event.key == pygame.K_3:
+                self.ship.arsenal.current_firing_mode = 3                
             elif event.key == pygame.K_SPACE:
                 if self.ship.fire():
                     self.laser_sound.play()
