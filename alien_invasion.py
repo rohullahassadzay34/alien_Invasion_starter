@@ -27,12 +27,12 @@ class AlienInvasion:
 
         self.screen = pygame.display.set_mode((self.settings.screen_w,self.settings.screen_h))
 
-        pygame.display.set_caption(self.settings.name)
+        pygame.display.set_caption(f"{self.settings.name} - Track 1: Custom Game Mechanics")
         self.bg = pygame.image.load(self.settings.bg_file)
         self.bg  = pygame.transform.scale(self.bg, (self.settings.screen_w, self.settings.screen_h))
 
-        self.game_stats = GameStats(self)
-        self.HUD = HUD(self)
+        # self.game_stats = GameStats(self)
+        # self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -40,19 +40,19 @@ class AlienInvasion:
         self.laser_sound = pygame.mixer.Sound(self.settings.laser_sound)
         self.laser_sound.set_volume(0.7)
 
-        self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)
-        self.impact_sound.set_volume(0.7)
+        #self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)
+        #self.impact_sound.set_volume(0.7)
 
 
         self.ship = Ship(self, Arsenal(self))
-        self.alien_fleet = AlienFleet(self)
-        self.alien_fleet.create_fleet()
+        #self.alien_fleet = AlienFleet(self)
+        #self.alien_fleet.create_fleet()
 
 
-        self.play_button = Button(self, 'Play')
-        self.game_active = False
+        #self.play_button = Button(self, 'Play')
+        self.game_active = True
 
-
+ 
     def run_game(self):
         """Run the main game loop and coordinate game updates."""
                 
@@ -60,8 +60,8 @@ class AlienInvasion:
             self._check_events()
             if self.game_active:
                 self.ship.update()
-                self.alien_fleet.update_fleet()
-                self._check_collisions()
+                #self.alien_fleet.update_fleet()
+                #self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
@@ -124,17 +124,17 @@ class AlienInvasion:
         """Draw game objects and interface elements and refresh the display."""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
-        self.alien_fleet.draw()
+        #self.alien_fleet.draw()
         self.ship.arsenal.draw()
-        self.HUD.draw()
+        #self.HUD.draw()
 
-        if not self.game_active:
-            self.play_button.draw()
-            pygame.mouse.set_visible(True)
+        #if not self.game_active:
+        #    self.play_button.draw()
+        #    pygame.mouse.set_visible(True)
         pygame.display.flip()
 
     def _check_events(self):
-        """Process keyboard, mouse, and window events."""
+        """Process keyboard and window events."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False                   
@@ -145,8 +145,8 @@ class AlienInvasion:
 
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            elif event.type == pygame.MOUSEBUTTONDOWN:
-                self._check_button_clicked ()
+            #elif event.type == pygame.MOUSEBUTTONDOWN:
+                #self._check_button_clicked ()
 
     def _check_button_clicked(self):
         """Check whether the Play button was clicked and restart the game."""
@@ -155,14 +155,14 @@ class AlienInvasion:
             self.restart_game()
 
     def _check_keyup_events(self, event):
-        """Respond to key presses for movement, shooting, and quitting."""
+        """Stop the corresponding ship movement when a key is released."""
         if event.key == pygame.K_RIGHT:
             self.ship.moving_right = False
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False
 
     def _check_keydown_events(self, event):
-            """Stop the corresponding ship movement when a key is released."""
+            """Respond to key presses for movement, shooting, and quitting."""
             if event.key == pygame.K_RIGHT:
                 self.ship.moving_right = True
             elif event.key == pygame.K_LEFT:
@@ -171,7 +171,7 @@ class AlienInvasion:
                 if self.ship.fire():
                     self.laser_sound.play()
                     self.laser_sound.fadeout(250)
-                 #play the laser sound
+                #play the laser sound
             elif event.key == pygame.K_q:
                 self.running = False                   
                 pygame.quit()
