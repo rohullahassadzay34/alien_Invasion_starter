@@ -31,7 +31,7 @@ class AlienInvasion:
         self.bg = pygame.image.load(self.settings.bg_file)
         self.bg  = pygame.transform.scale(self.bg, (self.settings.screen_w, self.settings.screen_h))
 
-        # self.game_stats = GameStats(self)
+        self.game_stats = GameStats(self)
         # self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
@@ -40,12 +40,12 @@ class AlienInvasion:
         self.laser_sound = pygame.mixer.Sound(self.settings.laser_sound)
         self.laser_sound.set_volume(0.7)
 
-        #self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)
-        #self.impact_sound.set_volume(0.7)
+        self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)
+        self.impact_sound.set_volume(0.7)
 
 
         self.ship = Ship(self, Arsenal(self))
-        #self.alien_fleet = AlienFleet(self)
+        self.alien_fleet = AlienFleet(self)
         #self.alien_fleet.create_fleet()
 
 
@@ -60,8 +60,8 @@ class AlienInvasion:
             self._check_events()
             if self.game_active:
                 self.ship.update()
-                #self.alien_fleet.update_fleet()
-                #self._check_collisions()
+                self.alien_fleet.update_fleet()
+                self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
@@ -70,32 +70,35 @@ class AlienInvasion:
         """Handle collisions, update scores, and advance levels."""
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
+            return 
 
         if self.alien_fleet.check_fleet_bottom():
             self._check_game_status()
+            return 
 
         collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
         if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
-            self.game_stats.update(collisions)
-            self.HUD._update_score()
+            #self.game_stats.update(collisions)
+            #self.HUD._update_score()
             
              
 
         if self.alien_fleet.check_destroyed_status():
             self._reset_level()
             self.settings.increase_difficulty()
-            self.game_stats.update_level()
-            self.HUD.update_level()
+            #self.game_stats.update_level()
+            #self.HUD.update_level()
 
 
 
     def _check_game_status(self):
         """Handle ship loss and determine whether gameplay should end."""
-        if self.game_stats.ships_left > 0:
-            self.game_stats.ships_left -= 1
+        self.game_stats.ships_left -= 1
+        if self.game_stats.ships_left > 0:            
             self._reset_level()
+            self.ship._center_ship()
             sleep(0.5)
         else:
             self.game_active = False
@@ -124,7 +127,7 @@ class AlienInvasion:
         """Draw game objects and interface elements and refresh the display."""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
-        #self.alien_fleet.draw()
+        self.alien_fleet.draw()
         self.ship.arsenal.draw()
         #self.HUD.draw()
 
@@ -140,8 +143,9 @@ class AlienInvasion:
                 self.running = False                   
                 pygame.quit()
                 sys.exit()
-            elif event.type == pygame.KEYDOWN and self.game_active == True:
-                self._check_keydown_events(event)
+            elif event.type == pygame.KEYDOWN:
+                if self.game_active or event.key == pygame.K_q:
+                    self._check_keydown_events(event)
 
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
