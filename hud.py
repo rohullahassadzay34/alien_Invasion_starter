@@ -116,6 +116,10 @@ class HUD:
                 self.boundaries.centery - 140
             )
             self.screen.blit(game_title_image, game_title_image_rect)
+            self._draw_centered_text(f"Final Score: {self.game_stats.score:,}", 480)
+            self._draw_centered_text(f"Level Reached: {self.game_stats.level}", 520)
+            self._draw_centered_text(f"High Score: {self.game_stats.hi_score:,}", 560)
+            self._draw_centered_text("Q: Quit", 600)
         else:
             game_title = "ALIEN INVASION"
             game_title_image = self.title_font.render(game_title, True, self.settings.text_color)
@@ -125,6 +129,21 @@ class HUD:
                 self.boundaries.centery - 140
             )
             self.screen.blit(game_title_image, game_title_image_rect)
+            self._draw_centered_text("Arrow Keys: Move", 480)
+            self._draw_centered_text("Space: Fire", 520)
+            self._draw_centered_text("1, 2, 3: Select Weapon", 560)
+            self._draw_centered_text("Q: Quit", 600)
+
+
+    def _draw_centered_text(self, text: str, y: int):
+        """Render and draw horizontally centered text."""
+        image = self.font.render(text, True, self.settings.text_color)
+        image_rect = image.get_rect()
+        image_rect.center = (self.boundaries.centerx, y)
+        self.screen.blit(image, image_rect)
+
+
+
 
 
 
