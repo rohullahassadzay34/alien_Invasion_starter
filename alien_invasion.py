@@ -71,6 +71,10 @@ class AlienInvasion:
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
             return 
+        if pygame.sprite.spritecollideany(self.ship, self.alien_fleet.arsenal.arsenal):
+            self._check_game_status()
+            return
+
 
         if self.alien_fleet.check_fleet_bottom():
             self._check_game_status()
@@ -81,8 +85,7 @@ class AlienInvasion:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
             #self.game_stats.update(collisions)
-            #self.HUD._update_score()
-            
+            #self.HUD._update_score()           
              
 
         if self.alien_fleet.check_destroyed_status():
@@ -113,6 +116,8 @@ class AlienInvasion:
         self.ship.arsenal.arsenal.empty()
         self.alien_fleet.fleet.empty()
         self.alien_fleet.create_fleet()
+        self.alien_fleet.arsenal.arsenal.empty()
+        self.alien_fleet.arsenal.last_enemy_fire_time = pygame.time.get_ticks()
 
     def restart_game(self):
         """Reset game settings and statistics and start a new game."""

@@ -26,6 +26,11 @@ class Settings:
         self.alien_file = Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
         self.alien_w = 40
         self.alien_h = 40
+
+        self.enemy_bullet_w = 8
+        self.enemy_bullet_h = 20
+        self.enemy_bullet_color = (255, 0, 0)
+        
         
         self.fleet_direction = 1
         
@@ -50,6 +55,10 @@ class Settings:
         self.bullet_h = 80
         self.bullet_amount = 5
 
+        self.enemy_bullet_speed = 5.0
+        self.enemy_fire_interval = 1500
+        self.enemy_bullet_amount = 5
+
         self.bullet_velocity = [-3, 0, 3]
         self.offset_x = [-15, 15]
         
@@ -59,7 +68,12 @@ class Settings:
 
     def increase_difficulty(self):
         """Increase ship, bullet, and alien fleet speeds."""
+        
         self.ship_speed *= self.difficulty_scale
         self.bullet_speed *= self.difficulty_scale
         self.fleet_speed *= self.difficulty_scale
+
+        self.enemy_bullet_speed *= self.difficulty_scale
+        self.enemy_fire_interval = max(400, self.enemy_fire_interval / self.difficulty_scale)
+        
 

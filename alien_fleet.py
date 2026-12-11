@@ -2,6 +2,7 @@ import pygame
 from typing import TYPE_CHECKING
 from settings import Settings
 from alien import Alien
+from enemy_arsenal import Enemy_Arsenal
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
@@ -16,6 +17,7 @@ class AlienFleet:
         self.fleet = pygame. sprite.Group()
         self.fleet_direction = self.settings.fleet_direction
         self.fleet_drop_speed = self.settings.fleet_drop_speed
+        self.arsenal = Enemy_Arsenal(game)
 
         self.create_fleet()
 
@@ -99,9 +101,11 @@ class AlienFleet:
 
 
     def update_fleet(self):
-        """Check fleet boundaries and update all alien positions."""
+        """Check fleet boundaries and update all alien positions."""        
         self._check_fleet_edges() 
         self.fleet.update()
+        self.arsenal.update_arsenal()
+        self.arsenal.fire_bullet(self.fleet)
 
 
     def draw(self):
@@ -109,6 +113,7 @@ class AlienFleet:
         alien = 'Alien'
         for alien in self.fleet:
             alien.draw_alien()
+        self.arsenal.draw()
 
 
     def check_collisions(self, other_group):
