@@ -1,7 +1,9 @@
 import pygame
 
 class Enemy_bullet(pygame.sprite.Sprite):
+    """Represent an individual projectile fired by an alien."""
     def __init__(self, game, alien):
+        """Initialize the projectile's appearance and position beneath the firing alien."""
         super().__init__()
         self.game = game
         self.settings = game.settings 
@@ -14,5 +16,6 @@ class Enemy_bullet(pygame.sprite.Sprite):
 
 
     def update(self):
+        """	Move the projectile downward and update its rectangle."""
         self.rect_y += self.settings.enemy_bullet_speed
         self.rect.y = int(self.rect_y)

@@ -75,7 +75,7 @@ class AlienFleet:
         return int(fleet_w), int(fleet_h)
     
 
-    def _create_alien(self, current_x = int, current_y = int):
+    def _create_alien(self, current_x: int, current_y: int):
         """Create an alien at the specified coordinates and add it to the fleet."""
         new_alien = Alien(self, current_x, current_y)
         self.fleet.add(new_alien)
