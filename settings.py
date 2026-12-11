@@ -33,6 +33,8 @@ class Settings:
         
         
         self.fleet_direction = 1
+        self.alien_wave_amplitude = 15
+        self.alien_wave_speed = 0.05
         
 
 
