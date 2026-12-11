@@ -6,7 +6,7 @@ if TYPE_CHECKING:
 
 
 class HUD:
-    """Manage and display the game's heads-up display."""
+    """Display gameplay statistics, weapon modes, start screen controls, and game-over information."""
 
     def __init__(self, game: "AlienInvasion"):
         """Initialize HUD resources, fonts, score displays, and life indicators."""
@@ -19,9 +19,7 @@ class HUD:
         self.font = pygame.font.Font(
             self.settings.font_file, self.settings.HUD_font_size
         )
-        self.title_font = pygame.font.Font(
-            self.settings.font_file, 40
-        )
+        self.title_font = pygame.font.Font(self.settings.font_file, 40)
 
         self.padding = 20
         self.update_scores()
@@ -39,14 +37,12 @@ class HUD:
 
     def update_weapon_mode(self):
         """Update the displayed weapon mode."""
-        weapon_modes = {
-            1: "Single Gun",
-            2: "Double Gun",
-            3: "Shot Gun"
-            }        
+        weapon_modes = {1: "Single Gun", 2: "Double Gun", 3: "Shot Gun"}
         current_mode = self.game.ship.arsenal.current_firing_mode
         weapon_mode = weapon_modes[current_mode]
-        self.weapon_image = self.font.render(weapon_mode, True, self.settings.text_color, None)
+        self.weapon_image = self.font.render(
+            weapon_mode, True, self.settings.text_color, None
+        )
         self.weapon_image_rect = self.weapon_image.get_rect()
         self.weapon_image_rect.left = self.boundaries.left + self.padding
         self.weapon_image_rect.bottom = self.boundaries.bottom - self.padding
@@ -105,7 +101,9 @@ class HUD:
             current_x += self.life_rect.width + self.padding
 
     def draw_inactive_screen(self):
-        """Displays the start or game-over screen."""
+        """Display the start screen with controls or the game-over screen
+        along with final gameplay statistics.
+        """
 
         if self.game_stats.ships_left == 0:
             game_title = "GAME OVER"
@@ -113,7 +111,7 @@ class HUD:
             game_title_image_rect = game_title_image.get_rect()
             game_title_image_rect.center = (
                 self.boundaries.centerx,
-                self.boundaries.centery - 140
+                self.boundaries.centery - 140,
             )
             self.screen.blit(game_title_image, game_title_image_rect)
             self._draw_centered_text(f"Final Score: {self.game_stats.score:,}", 480)
@@ -122,18 +120,19 @@ class HUD:
             self._draw_centered_text("Q: Quit", 600)
         else:
             game_title = "ALIEN INVASION"
-            game_title_image = self.title_font.render(game_title, True, self.settings.text_color)
+            game_title_image = self.title_font.render(
+                game_title, True, self.settings.text_color
+            )
             game_title_image_rect = game_title_image.get_rect()
             game_title_image_rect.center = (
                 self.boundaries.centerx,
-                self.boundaries.centery - 140
+                self.boundaries.centery - 140,
             )
             self.screen.blit(game_title_image, game_title_image_rect)
             self._draw_centered_text("Arrow Keys: Move", 480)
             self._draw_centered_text("Space: Fire", 520)
             self._draw_centered_text("1, 2, 3: Select Weapon", 560)
             self._draw_centered_text("Q: Quit", 600)
-
 
     def _draw_centered_text(self, text: str, y: int):
         """Render and draw horizontally centered text."""
@@ -142,18 +141,12 @@ class HUD:
         image_rect.center = (self.boundaries.centerx, y)
         self.screen.blit(image, image_rect)
 
-
-
-
-
-
     def draw(self):
-        """Draw all HUD elements, including scores, level, and remaining lives."""
+        """Draw scores, current level, weapon mode, and remaining lives."""
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
         self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.level_image, self.level_rect)
         self.screen.blit(self.weapon_image, self.weapon_image_rect)
-        
+
         self._draw_lives()
-        

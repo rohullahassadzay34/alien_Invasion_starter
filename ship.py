@@ -1,14 +1,15 @@
 import pygame
 from typing import TYPE_CHECKING
-from settings import Settings
+
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
     from arsenal import Arsenal
 
+
 class Ship:
-    """Represent the player's ship and manage its behavior."""
-    
-    def __init__(self, game: 'AlienInvasion', arsenal: 'Arsenal'):
+    """Manage player ship movement, screen boundaries, firing, and collisions."""
+
+    def __init__(self, game: "AlienInvasion", arsenal: "Arsenal"):
         """Initialize the ship, its position, and its arsenal."""
         self.game = game
         self.settings = game.settings
@@ -16,7 +17,9 @@ class Ship:
         self.boundaries = self.screen.get_rect()
 
         self.image = pygame.image.load(self.settings.ship_file)
-        self.image = pygame.transform.scale(self.image, (self.settings.ship_w, self.settings.ship_h))
+        self.image = pygame.transform.scale(
+            self.image, (self.settings.ship_w, self.settings.ship_h)
+        )
 
         self.rect = self.image.get_rect()
         self._center_ship()
@@ -37,8 +40,6 @@ class Ship:
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
-
-
     def update(self):
         """Update the ship's movement and active projectiles."""
         self._update_ship_movement()
@@ -46,33 +47,29 @@ class Ship:
 
     def _update_ship_movement(self):
         """Update the ship's position in four directions within screen boundaries."""
-        # Updating the postion of the ship
-        
-        
+
         temp_speed = self.settings.ship_speed
-        if self.moving_right :
+        if self.moving_right:
             self.x += temp_speed
-        if self.moving_left :
+        if self.moving_left:
             self.x -= temp_speed
-        if self.moving_down :
+        if self.moving_down:
             self.y += temp_speed
-        if self.moving_up :
+        if self.moving_up:
             self.y -= temp_speed
         self.x = max(0, min(self.x, self.max_x))
-        self.y = max (0, min(self.y , self.max_y))
+        self.y = max(0, min(self.y, self.max_y))
 
         self.rect.x = self.x
-        self.rect.y = self.y 
+        self.rect.y = self.y
 
-
-    def draw (self):
+    def draw(self):
         """Draw the ship at its current position."""
-        self.screen.blit(self.image, self.rect) 
+        self.screen.blit(self.image, self.rect)
 
     def fire(self):
         """Attempt to fire a bullet and return whether firing succeeded."""
         return self.arsenal.fire_bullet()
-    
 
     def check_collisions(self, other_group):
         """Check for collisions between the ship and a sprite group.

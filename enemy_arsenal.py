@@ -2,17 +2,18 @@ import pygame
 import random
 from enemy_bullet import Enemy_bullet
 
-class Enemy_Arsenal():
-    #	Manage enemy projectiles and firing behavior.
+
+class Enemy_Arsenal:
+    """Manage enemy projectiles, randomized firing, firing cooldowns, and projectile limits."""
+
     def __init__(self, game):
         """Initialize the enemy arsenal, sprite group, and firing cooldown."""
         self.game = game
-        self.settings = game.settings 
+        self.settings = game.settings
         self.screen = game.screen
         self.arsenal = pygame.sprite.Group()
-        
-        self.last_enemy_fire_time = 0
 
+        self.last_enemy_fire_time = 0
 
     def fire_bullet(self, alien_group):
         """Randomly select an alien and fire a projectile when the cooldown and projectile limit allow."""
@@ -26,7 +27,6 @@ class Enemy_Arsenal():
                     self.arsenal.add(enemy_bullet)
                     self.last_enemy_fire_time = self.current_time
 
-
     def update_arsenal(self):
         """Update enemy projectiles and remove those that leave the screen."""
         self.arsenal.update()
@@ -37,4 +37,3 @@ class Enemy_Arsenal():
     def draw(self):
         """Draw all active enemy projectiles on the screen."""
         self.arsenal.draw(self.screen)
-

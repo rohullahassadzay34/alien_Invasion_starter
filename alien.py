@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class Alien(Sprite):
-    """Represent an individual alien in the alien fleet."""
+    """Represent individual aliens and implement standard and sinusoidal movement behaviors."""
     def __init__(self, fleet: 'AlienFleet', x: float, y: float):
         """Initialize the alien's image, starting position, and fleet reference."""
         super().__init__()
@@ -37,9 +37,7 @@ class Alien(Sprite):
         temp_speed = self.settings.fleet_speed
         
 
-        #if self.check_edges():
-            #self.settings.fleet_direction *= -1
-            #self.y += self.settings.fleet_drop_speed 
+        
                 
         self.x += temp_speed * self.fleet.fleet_direction
         self.rect.x = self.x
