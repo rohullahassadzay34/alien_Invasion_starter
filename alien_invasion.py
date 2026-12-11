@@ -32,7 +32,7 @@ class AlienInvasion:
         self.bg  = pygame.transform.scale(self.bg, (self.settings.screen_w, self.settings.screen_h))
 
         self.game_stats = GameStats(self)
-        self.HUD = HUD(self)
+        
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -46,6 +46,7 @@ class AlienInvasion:
 
         self.ship = Ship(self, Arsenal(self))
         self.alien_fleet = AlienFleet(self)
+        self.HUD = HUD(self)
         #self.alien_fleet.create_fleet()
 
 
@@ -125,9 +126,11 @@ class AlienInvasion:
         self.game_stats.reset_stats()
         self.HUD.update_scores()
         self.HUD.update_level()
+        
         self._reset_level()
         self.ship._center_ship()
         self.ship.arsenal.current_firing_mode = 1
+        self.HUD.update_weapon_mode()
 
         self.ship.moving_right = False
         self.ship.moving_left = False
@@ -196,10 +199,13 @@ class AlienInvasion:
                 self.ship.moving_down = True
             elif event.key == pygame.K_1:
                 self.ship.arsenal.current_firing_mode = 1
+                self.HUD.update_weapon_mode()
             elif event.key == pygame.K_2:
                 self.ship.arsenal.current_firing_mode = 2
+                self.HUD.update_weapon_mode()
             elif event.key == pygame.K_3:
-                self.ship.arsenal.current_firing_mode = 3                
+                self.ship.arsenal.current_firing_mode = 3
+                self.HUD.update_weapon_mode()                
             elif event.key == pygame.K_SPACE:
                 if self.ship.fire():
                     self.laser_sound.play()

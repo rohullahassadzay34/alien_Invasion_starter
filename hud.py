@@ -24,6 +24,7 @@ class HUD:
         self.update_scores()
         self._setup_life_image()
         self.update_level()
+        self.update_weapon_mode()
 
     def _setup_life_image(self):
         """Load and scale the ship image used to represent remaining lives."""
@@ -32,6 +33,21 @@ class HUD:
             self.life_image, (self.settings.ship_w, self.settings.ship_h)
         )
         self.life_rect = self.life_image.get_rect()
+
+    def update_weapon_mode(self):
+        """Update the displayed weapon mode."""
+        weapon_modes = {
+            1: "Single Gun",
+            2: "Double Gun",
+            3: "Shot Gun"
+            }
+        
+        current_mode = self.game.ship.arsenal.current_firing_mode
+        weapon_mode = weapon_modes[current_mode]
+        self.weapon_image = self.font.render(weapon_mode, True, self.settings.text_color, None)
+        self.weapon_image_rect = self.weapon_image.get_rect()
+        self.weapon_image_rect.left = self.boundaries.left + self.padding
+        self.weapon_image_rect.bottom = self.boundaries.bottom - self.padding
 
     def update_scores(self):
         """Refresh the current score, maximum score, and high score displays."""
@@ -92,5 +108,6 @@ class HUD:
         self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.level_image, self.level_rect)
+        self.screen.blit(self.weapon_image, self.weapon_image_rect)
         self._draw_lives()
         
