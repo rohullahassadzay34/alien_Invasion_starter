@@ -106,6 +106,7 @@ class AlienInvasion:
             sleep(0.5)
         else:
             self.game_active = False
+            self.play_button.update_message("Play Again")
 
 
         print(self.game_stats.ships_left)
@@ -144,14 +145,17 @@ class AlienInvasion:
     def _update_screen(self):
         """Draw game objects and interface elements and refresh the display."""
         self.screen.blit(self.bg, (0,0))
-        self.ship.draw()
-        self.alien_fleet.draw()
-        self.ship.arsenal.draw()
-        self.HUD.draw()
-
-        if not self.game_active:
+        
+        if self.game_active:
+            self.ship.draw()
+            self.alien_fleet.draw()
+            self.ship.arsenal.draw()
+            self.HUD.draw()
+        else:
+            self.HUD.draw_inactive_screen()
             self.play_button.draw()
             pygame.mouse.set_visible(True)
+
         pygame.display.flip()
 
     def _check_events(self):

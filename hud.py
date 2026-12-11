@@ -19,6 +19,9 @@ class HUD:
         self.font = pygame.font.Font(
             self.settings.font_file, self.settings.HUD_font_size
         )
+        self.title_font = pygame.font.Font(
+            self.settings.font_file, 40
+        )
 
         self.padding = 20
         self.update_scores()
@@ -40,8 +43,7 @@ class HUD:
             1: "Single Gun",
             2: "Double Gun",
             3: "Shot Gun"
-            }
-        
+            }        
         current_mode = self.game.ship.arsenal.current_firing_mode
         weapon_mode = weapon_modes[current_mode]
         self.weapon_image = self.font.render(weapon_mode, True, self.settings.text_color, None)
@@ -102,6 +104,30 @@ class HUD:
             self.screen.blit(self.life_image, (current_x, current_y))
             current_x += self.life_rect.width + self.padding
 
+    def draw_inactive_screen(self):
+        """Displays the start or game-over screen."""
+
+        if self.game_stats.ships_left == 0:
+            game_title = "GAME OVER"
+            game_title_image = self.title_font.render(game_title, True, (255, 0, 0))
+            game_title_image_rect = game_title_image.get_rect()
+            game_title_image_rect.center = (
+                self.boundaries.centerx,
+                self.boundaries.centery - 140
+            )
+            self.screen.blit(game_title_image, game_title_image_rect)
+        else:
+            game_title = "ALIEN INVASION"
+            game_title_image = self.title_font.render(game_title, True, self.settings.text_color)
+            game_title_image_rect = game_title_image.get_rect()
+            game_title_image_rect.center = (
+                self.boundaries.centerx,
+                self.boundaries.centery - 140
+            )
+            self.screen.blit(game_title_image, game_title_image_rect)
+
+
+
     def draw(self):
         """Draw all HUD elements, including scores, level, and remaining lives."""
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
@@ -109,5 +135,6 @@ class HUD:
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.level_image, self.level_rect)
         self.screen.blit(self.weapon_image, self.weapon_image_rect)
+        
         self._draw_lives()
         

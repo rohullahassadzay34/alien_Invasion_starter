@@ -27,6 +27,11 @@ class Button:
         self.msg_image_rect = self.msg_image.get_rect()
         self.msg_image_rect.center = self.rect.center
 
+    def update_message(self, message):
+        """Update the button's displayed message."""
+        self._prep_msg(message)
+
+
     def draw(self):
         """Draw the button's background and message on the screen."""
         self.screen.fill(self.settings.button_color, self.rect)

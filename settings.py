@@ -5,8 +5,8 @@ class Settings:
     def __init__(self):
         """Initialize static game settings and asset paths."""
         self.name: str = "Alien Invasion"
-        self.screen_w = 800
-        self.screen_h = 600
+        self.screen_w = 900
+        self.screen_h = 700
         self.FPS = 60
         self.bg_file = Path.cwd() / 'Assets' / 'images' / 'Starbasesnow.png'
         self.difficulty_scale = 1.1
@@ -38,7 +38,7 @@ class Settings:
         
 
 
-        self.button_w = 200
+        self.button_w = 410
         self.button_h = 50
         self.button_color = (0, 135, 50)
 
