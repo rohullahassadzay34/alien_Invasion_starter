@@ -49,8 +49,8 @@ class AlienInvasion:
         #self.alien_fleet.create_fleet()
 
 
-        #self.play_button = Button(self, 'Play')
-        self.game_active = True
+        self.play_button = Button(self, 'Play')
+        self.game_active = False
 
  
     def run_game(self):
@@ -125,6 +125,14 @@ class AlienInvasion:
         self.game_stats.reset_stats()
         self._reset_level()
         self.ship._center_ship()
+        self.ship.arsenal.current_firing_mode = 1
+
+        self.ship.moving_right = False
+        self.ship.moving_left = False
+        self.ship.moving_up = False
+        self.ship.moving_down = False
+        self.alien_fleet.fleet_direction = self.settings.fleet_direction
+
         self.game_active = True
         pygame.mouse.set_visible(False)
 
@@ -136,9 +144,9 @@ class AlienInvasion:
         self.ship.arsenal.draw()
         #self.HUD.draw()
 
-        #if not self.game_active:
-        #    self.play_button.draw()
-        #    pygame.mouse.set_visible(True)
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
         pygame.display.flip()
 
     def _check_events(self):
@@ -154,13 +162,13 @@ class AlienInvasion:
 
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            #elif event.type == pygame.MOUSEBUTTONDOWN:
-                #self._check_button_clicked ()
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                self._check_button_clicked ()
 
     def _check_button_clicked(self):
         """Check whether the Play button was clicked and restart the game."""
         mouse_pos = pygame.mouse.get_pos()
-        if self.play_button.check_cliked(mouse_pos):
+        if not self.game_active and self.play_button.check_cliked(mouse_pos):
             self.restart_game()
 
     def _check_keyup_events(self, event):
