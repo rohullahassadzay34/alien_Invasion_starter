@@ -10,10 +10,15 @@ class Enemy_bullet(pygame.sprite.Sprite):
         self.game = game
         self.settings = game.settings
 
-        self.image = pygame.Surface(
-            (self.settings.enemy_bullet_w, self.settings.enemy_bullet_h)
+        # self.image = pygame.Surface(
+         #   (self.settings.enemy_bullet_w, self.settings.enemy_bullet_h)
+        #)
+        #self.image.fill((self.settings.enemy_bullet_color))
+
+        self.image = pygame.image.load(self.settings.bullet_file)
+        self.image = pygame.transform.scale(
+            self.image, (self.settings.bullet_w, self.settings.bullet_h)
         )
-        self.image.fill((self.settings.enemy_bullet_color))
         self.rect = self.image.get_rect()
         self.rect.midtop = alien.rect.midbottom
         self.rect_y = float(self.rect.y)
