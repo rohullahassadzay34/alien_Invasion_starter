@@ -71,3 +71,6 @@ enemy_arsenal.py — Manages enemy projectile creation, randomized firing, coold
 Milestone 2 Demonstration
 
 Milestone_2_Demo: [(https://drive.google.com/file/d/16j7x0TtxlLUlOQSmOVRH4ApuKsGCkXyp/view?usp=sharing)]
+
+
+FinalMilestone Short Demo: [https://drive.google.com/file/d/1_MlfAJNACiZu4TNGMOuZ0QMnPoktbsML/view?usp=sharing]
